@@ -1,0 +1,47 @@
+﻿@* The latest messages of the contact form: the text, and the name of the sender with the time under it. *@
+@using System.Text.Json
+@using Platformus.Content.Admin.ApiClients
+@using Platformus.Content.Shared
+@using Platformus.Content.Shared.Extensions
+@using Platformus.Core.Admin.Components
+@using Platformus.Core.Admin.HomePageWidgets
+@inherits HomePageWidgetBase
+@inject ObjectApiClient ObjectApiClient
+@if (!IsHidden)
+{
+  <ListCard Title="Latest messages" Icon="envelope" ViewAllUrl="/objects/messages" IsLoaded="IsLoaded" IsEmpty="!Messages.Any()">
+    @foreach (ObjectData message in Messages)
+    {
+      <QuoteListItem Url="@($"/objects/messages/{message.Id}")" Text="@GetValue(message, "text")" Author="@GetValue(message, "name")" Date="message.Created" />
+    }
+  </ListCard>
+}
+
+@code {
+  private IEnumerable<ObjectData> Messages { get; set; } = [];
+
+  /// <inheritdoc/>
+  protected override async Task LoadAsync(CancellationToken cancellationToken)
+  {
+    if (!(await this.GetUserAsync()).CanViewObjects("Message"))
+    {
+      this.IsHidden = true;
+      return;
+    }
+
+    this.Messages = await this.ObjectApiClient.GetAllAsync(
+      "messages",
+      filters: [],
+      sort: "-created",
+      limit: 10,
+      fields: ["name", "text", ObjectFields.Created],
+      cancellationToken: cancellationToken
+    ) ?? Enumerable.Empty<ObjectData>();
+  }
+
+  // The values are the strings of the plain text members (see ContentSeeder.cs).
+  private static string? GetValue(ObjectData message, string key)
+  {
+    return message.TryGetValue(key, out JsonElement value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
+  }
+}

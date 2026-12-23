@@ -1,0 +1,19 @@
+﻿@* The menus (replaces the default view of Platformus): the links of the navigation bar. The links to the sections
+   (e.g. "#about") lead to the home page from the other pages, the link to a page (e.g. "/uk/blog") is active on it
+   and on the pages under it (e.g. the posts). *@
+@using System.Globalization
+@model MenuViewModel
+@{
+  string homeUrl = $"/{CultureInfo.CurrentUICulture.TwoLetterISOLanguageName}";
+  bool isHomePage = Context.Request.Path.Value?.TrimEnd('/') == homeUrl;
+}
+
+<ul class="navbar-nav mx-auto">
+  @foreach (MenuItemViewModel menuItem in Model.MenuItems)
+  {
+    string? url = !isHomePage && menuItem.Url?.StartsWith('#') == true ? homeUrl + menuItem.Url : menuItem.Url;
+    bool isActive = menuItem.Url?.StartsWith('/') == true && Context.Request.Path.StartsWithSegments(menuItem.Url);
+
+    <li class="nav-item"><a class="nav-link @(isActive ? "active" : null) text-nowrap" href="@url" aria-current="@(isActive ? "page" : null)">@menuItem.Name</a></li>
+  }
+</ul>

@@ -1,0 +1,18 @@
+﻿@* The forms (replaces the default view of Platformus). The honeypot field is out of the view, so only a bot fills it in.
+   The form is the anchor of the page it returns to (e.g. "#comment"), so the visitor sees the result of the submission
+   (the errors or the new comment) at once. *@
+@model FormViewModel
+@{
+  string anchor = Model.Code.ToLowerInvariant();
+}
+
+<form class="@Model.AdditionalCssClass" id="@anchor" action="@Model.Action" method="post" enctype="multipart/form-data" asp-antiforgery="false">
+  <input name="_form" type="hidden" value="@Model.Code" />
+  <input name="_origin" type="hidden" value="@Model.Origin#@anchor" />
+  <input class="position-absolute" name="_honeypot" type="text" style="left: -9999px;" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  @foreach (FieldViewModel field in Model.Fields)
+  {
+    <partial name="_Field" model="field" />
+  }
+  <button class="btn btn-primary" type="submit">@Model.SubmitButtonTitle</button>
+</form>

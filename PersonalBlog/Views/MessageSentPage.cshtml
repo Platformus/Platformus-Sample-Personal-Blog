@@ -1,0 +1,18 @@
+﻿@* The template of the "MessageSentPage" class: the check mark, the title, the text, and the button that leads to the
+   home page in the same language ("./" from "/uk/message-sent" is "/uk/"). *@
+@model MessageSentPageViewModel
+@{
+  this.ViewBag.Title = this.Model.Title;
+  this.ViewBag.MetaDescription = this.Model.MetaDescription;
+}
+
+<section class="py-5 text-center">
+  <div class="container py-lg-5">
+    <div class="display-1 mb-4 text-primary"><i class="bi bi-check-circle"></i></div>
+    <h1 class="display-5">@Model.Title</h1>
+    <p class="lead mt-4">@Model.Text</p>
+    <p class="mt-5">
+      <a class="btn btn-primary btn-lg" href="./">@Model.ButtonText</a>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+﻿@* The skills as the tags of their natural widths, wrapped into the centered rows (five and four on the large screens),
+   so the rows aren't equal. *@
+@model IEnumerable<SkillViewModel>
+
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <div class="d-flex flex-wrap justify-content-center gap-2 gap-md-3">
+      @foreach (SkillViewModel skill in Model)
+      {
+        <span class="badge px-3 px-md-4 py-2 py-md-3 fs-5 fw-normal text-body bg-body border rounded-pill">@skill.Name</span>
+      }
+    </div>
+  </div>
+</div>

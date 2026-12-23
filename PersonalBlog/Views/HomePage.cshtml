@@ -1,0 +1,75 @@
+﻿@* The template of the "HomePage" class: the hero (the photo, the name, the introduction, and the social links) and the
+   sections in their order (centered). The style of a section sets its background, its content is plain HTML (written in
+   the rich text editor) shown as the lead text. The about section shows the skills, the projects one shows the projects,
+   the blog one shows the latest posts, the contacts one has the social links and the feedback form. *@
+@model HomePageViewModel
+@{
+  this.ViewBag.Title = this.Model.Title;
+  this.ViewBag.MetaDescription = this.Model.MetaDescription;
+}
+
+<section class="py-5">
+  <div class="container py-lg-4">
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-5 offset-lg-1 order-lg-last text-center">
+        <img class="img-fluid rounded-circle" image="Model.Photo" width="440" height="440" loading="eager" />
+      </div>
+      <div class="col-lg-6">
+        <h1 class="display-3">@Model.FullName</h1>
+        <p class="mt-3 fs-4 text-body-secondary">@Model.Position</p>
+        <p class="lead mt-4">@Model.Introduction</p>
+        <div class="d-flex flex-wrap align-items-center gap-2 mt-5">
+          <partial name="_SocialLinks" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+@foreach (SectionViewModel pageSection in Model.Sections)
+{
+  string? background = pageSection.Style switch {
+    "Tinted" => "bg-body-tertiary",
+    "Accent" => "bg-primary-subtle",
+    "Dark" => "bg-body",
+    _ => null
+  };
+
+  <section class="py-5 text-center @background" id="@pageSection.Anchor" data-bs-theme="@(pageSection.Style == "Dark" ? "dark" : null)">
+    <div class="container py-lg-4">
+      <h2 class="display-6 mb-5">@pageSection.Title</h2>
+      @if (!string.IsNullOrWhiteSpace(pageSection.Content))
+      {
+        <div class="lead">
+          @Html.Raw(pageSection.Content)
+        </div>
+      }
+
+      @if (pageSection.Anchor == "about")
+      {
+        @await Component.InvokeAsync("Skills")
+      }
+
+      @if (pageSection.Anchor == "projects")
+      {
+        <partial name="_Projects" model="Model.Projects" />
+      }
+
+      @if (pageSection.Anchor == "blog")
+      {
+        @await Component.InvokeAsync("LatestPosts")
+      }
+
+      @if (pageSection.Anchor == "contacts")
+      {
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+          <partial name="_SocialLinks" />
+        </div>
+        <div class="row justify-content-center mt-5">
+          <div class="col-lg-6 text-start">
+            @await Component.InvokeAsync("Form", new { code = "Feedback" })
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+}

@@ -1,0 +1,13 @@
+﻿@* The template of the "BlogPage" class: the title and the posts (see PostsViewComponent). *@
+@model BlogPageViewModel
+@{
+  this.ViewBag.Title = this.Model.Title;
+  this.ViewBag.MetaDescription = this.Model.MetaDescription;
+}
+
+<section class="py-5">
+  <div class="container py-lg-4">
+    <h1 class="display-5 mb-4 text-center">@Model.Title</h1>
+    @await Component.InvokeAsync("Posts")
+  </div>
+</section>

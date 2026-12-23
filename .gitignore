@@ -1,7 +1,8 @@
 .vs/
 bin/
 obj/
-src/WebApplication/wwwroot/css
-src/WebApplication/wwwroot/js
 *.user
-/src/WebApplication/Properties/PublishProfiles
+/*/files/
+*.db
+*.db-shm
+*.db-wal

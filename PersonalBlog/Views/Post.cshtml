@@ -1,0 +1,46 @@
+﻿@* The template of the "Post" class: the category (the link to the blog page filtered by it), the title, the date, the
+   content (plain HTML from the rich text editor), the tags (the links to the blog page filtered by them, a bit smaller
+   than the content, as the date), the comments, and the comment form. The preview is the META description. *@
+@model PostViewModel
+@{
+  this.ViewBag.Title = this.Model.Title;
+  this.ViewBag.MetaDescription = this.Model.Preview;
+
+  string blogUrl = LocalUrl("/blog");
+}
+
+<article class="py-5">
+  <div class="container py-lg-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <a class="text-decoration-none link-secondary" href="@blogUrl"><i class="bi bi-arrow-left me-1"></i>@T("All posts", "Усі статті")</a>
+        <div class="mt-5 mb-3">
+          <a class="text-decoration-none" href="@blogUrl?category=@Model.Category?.Id"><partial name="_Category" model="Model.Category" /></a>
+        </div>
+        <h1 class="display-5">@Model.Title</h1>
+        <p class="mt-3 text-body-secondary">@FormatDate(Model.PublicationDate)</p>
+        <div class="post-content mt-5 fs-5">
+          @Html.Raw(Model.Content)
+        </div>
+        @if (Model.Tags?.Any() == true)
+        {
+          <div class="d-flex flex-wrap column-gap-3 mt-5">
+            <partial name="_Tags" model="Model.Tags" />
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</article>
+<section class="py-5 border-top" id="comments">
+  <div class="container py-lg-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h2 class="h3 mb-4">@T("Comments", "Коментарі")</h2>
+        @await Component.InvokeAsync("Comments", new { postId = Model.Id })
+        <h3 class="h4 mt-5 mb-3">@T("Leave a comment", "Залиште коментар")</h3>
+        @await Component.InvokeAsync("Form", new { code = "Comment" })
+      </div>
+    </div>
+  </div>
+</section>

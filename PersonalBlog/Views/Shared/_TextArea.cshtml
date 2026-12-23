@@ -1,0 +1,3 @@
+﻿@model FieldViewModel
+
+<textarea class="form-control @(Model.Error == null ? null : "is-invalid")" id="field@(Model.Code)" name="@Model.Code" rows="5" required="@Model.IsRequired">@Model.Value</textarea>

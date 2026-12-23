@@ -1,0 +1,21 @@
+﻿@* The comments to a post as the quotes (as in the Bootstrap examples): the text (its line breaks are kept), the name,
+   and the date. *@
+@using Microsoft.Extensions.Options
+@using Platformus.Website
+@model List<CommentViewModel>
+@inject IOptions<WebsiteOptions> WebsiteOptions
+
+@if (Model.Count == 0)
+{
+  <p class="text-body-secondary">@T("There are no comments yet. Be the first!", "Коментарів поки немає. Будьте першим!")</p>
+}
+
+@foreach (CommentViewModel comment in Model)
+{
+  <figure class="mb-5">
+    <blockquote class="blockquote">
+      <p style="white-space: pre-line;">@comment.Text</p>
+    </blockquote>
+    <figcaption class="blockquote-footer mb-0">@comment.Name, @FormatDate(WebsiteOptions.Value.ToSiteTime(comment.Created))</figcaption>
+  </figure>
+}

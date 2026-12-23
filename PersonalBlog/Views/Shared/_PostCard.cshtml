@@ -1,0 +1,33 @@
+﻿@* The card of a post in the lists: the cover (the line under it separates it from the text, as in the file cards of
+   the admin panel), the category and the tags (the links to the blog page filtered by them, above the stretched link of
+   the title, so they are clicked themselves), the title (the link to the post), the preview, and the date. The tags are
+   a bit smaller than the preview. *@
+@model PostPreviewViewModel
+
+<div class="card h-100">
+  <div class="ratio ratio-16x9 bg-body-tertiary border-bottom rounded-top overflow-hidden">
+    @if (Model.Cover != null)
+    {
+      <img class="object-fit-cover" image="Model.Cover" width="640" height="360" />
+    }
+  </div>
+  <div class="card-body d-flex flex-column p-4">
+    @if (Model.Category != null)
+    {
+      <div class="mb-3">
+        <a class="position-relative z-2 text-decoration-none" href="@LocalUrl("/blog")?category=@Model.Category.Id"><partial name="_Category" model="Model.Category" /></a>
+      </div>
+    }
+    <h3 class="h5">
+      <a class="stretched-link text-decoration-none text-body" href="@LocalUrl(Model.Url)">@Model.Title</a>
+    </h3>
+    <p class="text-body-secondary">@Model.Preview</p>
+    @if (Model.Tags?.Any() == true)
+    {
+      <div class="small d-flex flex-wrap column-gap-2 mb-3">
+        <partial name="_Tags" model="Model.Tags" />
+      </div>
+    }
+    <p class="small mt-auto mb-0 text-body-secondary">@FormatDate(Model.PublicationDate)</p>
+  </div>
+</div>

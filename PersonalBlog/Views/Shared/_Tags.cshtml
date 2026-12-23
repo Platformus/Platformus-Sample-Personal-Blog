@@ -1,0 +1,9 @@
+﻿@* The tags of a post with "#" (e.g. "#dotnet"), the links to the blog page filtered by them (the secondary links, as
+   "All posts" of the post page). The links are above the stretched link of the post card, so they are clicked
+   themselves. *@
+@model IEnumerable<TagViewModel>
+
+@foreach (TagViewModel tag in Model)
+{
+  <a class="position-relative z-2 text-decoration-none link-secondary" href="@LocalUrl("/blog")?tag=@tag.Id">#@tag.Name</a>
+}

@@ -1,0 +1,47 @@
+﻿@* The latest comments to the posts: the text, and the name of the author with the time under it. *@
+@using System.Text.Json
+@using Platformus.Content.Admin.ApiClients
+@using Platformus.Content.Shared
+@using Platformus.Content.Shared.Extensions
+@using Platformus.Core.Admin.Components
+@using Platformus.Core.Admin.HomePageWidgets
+@inherits HomePageWidgetBase
+@inject ObjectApiClient ObjectApiClient
+@if (!IsHidden)
+{
+  <ListCard Title="Latest comments" Icon="chat-left-text" ViewAllUrl="/objects/comments" IsLoaded="IsLoaded" IsEmpty="!Comments.Any()">
+    @foreach (ObjectData comment in Comments)
+    {
+      <QuoteListItem Url="@($"/objects/comments/{comment.Id}")" Text="@GetValue(comment, "text")" Author="@GetValue(comment, "name")" Date="comment.Created" />
+    }
+  </ListCard>
+}
+
+@code {
+  private IEnumerable<ObjectData> Comments { get; set; } = [];
+
+  /// <inheritdoc/>
+  protected override async Task LoadAsync(CancellationToken cancellationToken)
+  {
+    if (!(await this.GetUserAsync()).CanViewObjects("Comment"))
+    {
+      this.IsHidden = true;
+      return;
+    }
+
+    this.Comments = await this.ObjectApiClient.GetAllAsync(
+      "comments",
+      filters: [],
+      sort: "-created",
+      limit: 10,
+      fields: ["name", "text", ObjectFields.Created],
+      cancellationToken: cancellationToken
+    ) ?? Enumerable.Empty<ObjectData>();
+  }
+
+  // The values are the strings of the plain text members (see ContentSeeder.cs).
+  private static string? GetValue(ObjectData comment, string key)
+  {
+    return comment.TryGetValue(key, out JsonElement value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
+  }
+}

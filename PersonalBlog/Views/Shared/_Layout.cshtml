@@ -1,0 +1,79 @@
+﻿@* The layout of the site: the sticky navigation bar (the menu with the links to the sections and the language switch),
+   the page, and the footer. The title and the META description are set by the page (ViewBag), the name, the position,
+   and the photo (the file in the root folder of the file manager, resized by the image tag helper) don't change, so
+   they are set here. The RSS feed of the posts is linked, so the browsers and the readers find it. *@
+@using System.Globalization
+@using Magicalizer.Filters.Abstractions
+@using Platformus.Core.Filters
+@inject Platformus.Core.Domain.Services.Abstractions.IFileService FileService
+@{
+  string cultureId = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+  string fullName = T("Dmitry Sikorsky", "Дмитро Сікорський");
+  string position = T("Senior software engineer, technical lead, system architect", "Старший інженер-програміст, технічний лідер, системний архітектор");
+  // The IDs of the files are random, so the photo is found by its name (the page is cached, so it's done once).
+  Platformus.Core.Domain.Models.File? photo = (await FileService.GetAllAsync(new FileFilter { ParentId = new StringFilter { IsNull = true }, Name = new StringFilter { Equals = "photo.jpg" } }, limit: 1)).FirstOrDefault();
+}
+<!DOCTYPE html>
+<html lang="@cultureId">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@ViewBag.Title</title>
+  <meta name="description" content="@ViewBag.MetaDescription" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous" />
+  <link href="~/site.css" rel="stylesheet" asp-append-version="true" />
+  <link href="~/favicon.svg" rel="icon" type="image/svg+xml" />
+  <link href="~/apple-touch-icon.png" rel="apple-touch-icon" />
+  <link href="/blog/rss.xml" rel="alternate" type="application/rss+xml" title="@T("Dmitry Sikorsky’s blog", "Блог Дмитра Сікорського")" />
+  <partial name="_Alternates" />
+</head>
+<body class="d-flex flex-column min-vh-100" data-bs-spy="scroll" data-bs-target="#navigation" data-bs-root-margin="0px 0px -60%">
+  <nav class="navbar navbar-expand-lg sticky-top bg-body" id="navbar" style="border-bottom: var(--bs-border-width) solid transparent; transition: border-color 0.25s;">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="/@cultureId">
+        <img class="rounded-circle" image="photo" width="32" height="32" alt="" />
+        @fullName
+      </a>
+      <div class="d-flex align-items-center order-lg-last gap-2">
+        <partial name="_Cultures" />
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="navigation">
+        @await Component.InvokeAsync("Menu", new { code = "Main" })
+      </div>
+    </div>
+  </nav>
+  <main class="flex-grow-1">
+    @RenderBody()
+  </main>
+  <footer class="py-5 bg-body-tertiary">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-md-6">
+          <div class="d-flex align-items-center gap-2 fs-5 fw-bold">
+            <img class="rounded-circle" image="photo" width="32" height="32" alt="" />
+            @fullName
+          </div>
+          <p class="mt-2 mb-1 text-body-secondary">@position</p>
+          <p class="small mb-0 text-body-secondary">&copy; @DateTime.Now.Year @fullName · @T("Built with", "Зроблено на") <a href="https://platformus.net/">@T("Platformus", "Платформусі")</a></p>
+        </div>
+        <div class="col-md-6 d-flex justify-content-md-end gap-2">
+          <partial name="_SocialLinks" />
+        </div>
+      </div>
+    </div>
+  </footer>
+  @* The navigation bar gets the border when the page is scrolled (its transparent border fades in and out). *@
+  <script>
+    const navbar = document.getElementById("navbar");
+    const toggleBorder = () => navbar.classList.toggle("border-bottom", window.scrollY > 0);
+
+    window.addEventListener("scroll", toggleBorder, { passive: true });
+    toggleBorder();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+﻿/* The brand color (a warm green, #228811) instead of the Bootstrap blue: the links, the primary buttons, the focused
+   fields, the pages, and the subtle backgrounds. Its hover and active shade is #227711. Everything else is plain Bootstrap. */
+:root {
+  --bs-primary: #228811;
+  --bs-primary-rgb: 34, 136, 17;
+  --bs-primary-bg-subtle: #d3e7cf;
+  --bs-primary-border-subtle: #a7cfa0;
+  --bs-primary-text-emphasis: #0e3607;
+  --bs-link-color: #228811;
+  --bs-link-color-rgb: 34, 136, 17;
+  --bs-link-hover-color: #227711;
+  --bs-link-hover-color-rgb: 34, 119, 17;
+  --bs-focus-ring-color: rgba(34, 136, 17, 0.25);
+}
+
+.btn-primary {
+  --bs-btn-bg: #228811;
+  --bs-btn-border-color: #228811;
+  --bs-btn-hover-bg: #227711;
+  --bs-btn-hover-border-color: #227711;
+  --bs-btn-active-bg: #227711;
+  --bs-btn-active-border-color: #227711;
+  --bs-btn-disabled-bg: #228811;
+  --bs-btn-disabled-border-color: #228811;
+  --bs-btn-focus-shadow-rgb: 34, 136, 17;
+}
+
+.form-control:focus {
+  border-color: #91c488;
+  box-shadow: 0 0 0 0.25rem rgba(34, 136, 17, 0.25);
+}
+
+.pagination {
+  --bs-pagination-active-bg: #228811;
+  --bs-pagination-active-border-color: #228811;
+  --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(34, 136, 17, 0.25);
+}
+
+/* The headings are bold (Bootstrap makes them medium and the display ones light), including the ones of the content
+   written in the rich text editor, as it can't add the classes. So the markup doesn't need "fw-bold". */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+  font-weight: 700;
+}
+
+/* The headings of the content of a post (written in the rich text editor) are set apart from the text above them. */
+.post-content :is(h2, h3, h4) {
+  margin-top: 2.5rem;
+}

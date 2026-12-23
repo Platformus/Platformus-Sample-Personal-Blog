@@ -1,0 +1,26 @@
+﻿@* The language switch: the links to the current page in the other languages. The URLs of the pages start with the
+   cultures, so it's replaced (e.g. "/en" becomes "/uk"). *@
+@using System.Globalization
+@using Microsoft.Extensions.Options
+@inject IOptions<RequestLocalizationOptions> LocalizationOptions
+@{
+  string path = Context.Request.Path.Value ?? "/";
+  int index = path.IndexOf('/', 1);
+  string url = index == -1 ? string.Empty : path[index..];
+}
+
+<div class="btn-group btn-group-sm" role="group">
+  @foreach (CultureInfo culture in LocalizationOptions.Value.SupportedUICultures ?? [])
+  {
+    string cultureId = culture.TwoLetterISOLanguageName;
+
+    if (cultureId == CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)
+    {
+      <span class="btn btn-outline-secondary active" aria-current="true">@cultureId.ToUpperInvariant()</span>
+    }
+    else
+    {
+      <a class="btn btn-outline-secondary" href="/@cultureId@url" hreflang="@cultureId" lang="@cultureId">@cultureId.ToUpperInvariant()</a>
+    }
+  }
+</div>

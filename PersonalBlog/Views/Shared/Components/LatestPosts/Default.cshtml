@@ -1,0 +1,12 @@
+﻿@* The latest posts on the home page as the cards (the same as on the blog page), then the link to the blog page. *@
+@model IEnumerable<PostPreviewViewModel>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 text-start">
+  @foreach (PostPreviewViewModel post in Model)
+  {
+    <div class="col">
+      <partial name="_PostCard" model="post" />
+    </div>
+  }
+</div>
+<a class="btn btn-primary mt-5" href="@LocalUrl("/blog")">@T("All posts", "Усі статті")</a>

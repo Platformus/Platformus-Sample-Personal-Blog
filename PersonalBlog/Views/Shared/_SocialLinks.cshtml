@@ -1,0 +1,17 @@
+﻿@* The round buttons of the contacts in their brand colors. They don't change, so they are set here rather than in the
+   admin panel (the icons are the Bootstrap Icons ones). *@
+@{
+  (string Name, string Icon, string Url, string Color)[] socialLinks = [
+    ("Phone", "telephone-fill", "tel:+380675051878", "#343a40"),
+    ("Telegram", "telegram", "https://t.me/dmitry_sikorsky", "#26a5e4"),
+    ("LinkedIn", "linkedin", "https://www.linkedin.com/in/dmitrysikorsky/", "#0a66c2"),
+    ("Facebook", "facebook", "https://www.facebook.com/dmitry.sikorsky", "#1877f2"),
+    ("GitHub", "github", "https://github.com/DmitrySikorsky", "#24292f"),
+    ("Medium", "medium", "https://medium.com/@dmitrysikorsky", "#000000")
+  ];
+}
+
+@foreach ((string name, string icon, string url, string color) in socialLinks)
+{
+  <a class="btn d-inline-flex justify-content-center align-items-center p-0 fs-5 text-white rounded-circle" href="@url" title="@name" aria-label="@name" style="width: 2.75rem; height: 2.75rem; background-color: @color;"><i class="bi bi-@icon"></i></a>
+}

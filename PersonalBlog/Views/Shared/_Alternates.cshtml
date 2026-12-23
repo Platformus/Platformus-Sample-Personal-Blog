@@ -1,0 +1,18 @@
+﻿@* The URLs of the current page in all the languages (and the one for the visitors of the other languages, the default
+   one), so the search engines know they are the translations, not the duplicates. The URLs of the pages start with
+   the cultures, so it's replaced (e.g. "/en" becomes "/uk"). *@
+@using System.Globalization
+@using Microsoft.Extensions.Options
+@inject IOptions<RequestLocalizationOptions> LocalizationOptions
+@{
+  string path = Context.Request.Path.Value ?? "/";
+  int index = path.IndexOf('/', 1);
+  string url = index == -1 ? string.Empty : path[index..];
+  string origin = $"{Context.Request.Scheme}://{Context.Request.Host}";
+}
+
+@foreach (CultureInfo culture in LocalizationOptions.Value.SupportedUICultures ?? [])
+{
+  <link rel="alternate" hreflang="@culture.TwoLetterISOLanguageName" href="@origin/@culture.TwoLetterISOLanguageName@url" />
+}
+<link rel="alternate" hreflang="x-default" href="@origin/@LocalizationOptions.Value.DefaultRequestCulture.UICulture.TwoLetterISOLanguageName@url" />

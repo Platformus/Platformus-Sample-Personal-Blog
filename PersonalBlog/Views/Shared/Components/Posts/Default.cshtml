@@ -1,0 +1,66 @@
+﻿@* The posts of the blog page: the categories to filter them by (the selected one has the subtle shades of its color)
+   and the selected tag (its links are on the posts, the cross resets it), the cards, and the pages. The links keep the
+   selected category and tag. *@
+@model PostsViewModel
+@{
+  int? selectedTagId = Model.Tag?.Id;
+
+  // The first page of all the posts is the blog page itself (without the empty query string).
+  string GetUrl(int? categoryId, int? tagId, int page)
+  {
+    string query = string.Join("&", new[] {
+      categoryId == null ? null : $"category={categoryId}",
+      tagId == null ? null : $"tag={tagId}",
+      page == 1 ? null : $"page={page}"
+    }.Where(p => p != null));
+
+    return query.Length == 0 ? Context.Request.Path.Value! : "?" + query;
+  }
+}
+
+<div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
+  <a class="badge fs-6 fw-normal text-decoration-none @(Model.CategoryId == null ? "text-secondary-emphasis bg-secondary-subtle border border-secondary-subtle" : "text-body border") rounded-pill" href="@GetUrl(null, selectedTagId, 1)">@T("All", "Усі")</a>
+  @foreach (CategoryViewModel category in Model.Categories)
+  {
+    string? color = category.Color?.ToLowerInvariant();
+
+    <a class="badge fs-6 fw-normal text-decoration-none @(Model.CategoryId == category.Id ? $"text-{color}-emphasis bg-{color}-subtle border border-{color}-subtle" : "text-body border") rounded-pill" href="@GetUrl(category.Id, selectedTagId, 1)">@category.Name</a>
+  }
+  @if (Model.Tag != null)
+  {
+    <div class="vr mx-1"></div>
+    <a class="badge fs-6 fw-normal text-decoration-none text-secondary-emphasis bg-secondary-subtle border border-secondary-subtle rounded-pill" href="@GetUrl(Model.CategoryId, null, 1)" title="@T("Show posts with all tags", "Показати статті з усіма тегами")">#@Model.Tag.Name<i class="bi bi-x ms-1"></i></a>
+  }
+</div>
+@if (!Model.Posts.Any())
+{
+  <p class="lead text-center text-body-secondary">@T("There are no posts yet.", "Статей поки немає.")</p>
+}
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+  @foreach (PostPreviewViewModel post in Model.Posts)
+  {
+    <div class="col">
+      <partial name="_PostCard" model="post" />
+    </div>
+  }
+</div>
+@if (Model.PageCount > 1)
+{
+  <nav class="mt-5" aria-label="@T("Pages", "Сторінки")">
+    <ul class="pagination justify-content-center">
+      <li class="page-item @(Model.Page == 1 ? "disabled" : null)">
+        <a class="page-link" href="@GetUrl(Model.CategoryId, selectedTagId, Model.Page - 1)" aria-label="@T("Previous", "Попередня")"><i class="bi bi-chevron-left"></i></a>
+      </li>
+      @for (int pageNumber = 1; pageNumber <= Model.PageCount; pageNumber++)
+      {
+        <li class="page-item @(pageNumber == Model.Page ? "active" : null)">
+          <a class="page-link" href="@GetUrl(Model.CategoryId, selectedTagId, pageNumber)" aria-current="@(pageNumber == Model.Page ? "page" : null)">@pageNumber</a>
+        </li>
+      }
+      <li class="page-item @(Model.Page == Model.PageCount ? "disabled" : null)">
+        <a class="page-link" href="@GetUrl(Model.CategoryId, selectedTagId, Model.Page + 1)" aria-label="@T("Next", "Наступна")"><i class="bi bi-chevron-right"></i></a>
+      </li>
+    </ul>
+  </nav>
+}

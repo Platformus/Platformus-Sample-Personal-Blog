@@ -1,0 +1,16 @@
+﻿@* A form field (replaces the default view of Platformus): the label, the input of the field type (the view named by its
+   ID, e.g. "_TextBox" for "textBox"), and the error. The site has the text boxes and areas only, the other field types
+   use the default views of Platformus. *@
+@model FieldViewModel
+@{
+  string fieldTypeView = $"_{char.ToUpperInvariant(Model.FieldTypeId[0])}{Model.FieldTypeId[1..]}";
+}
+
+<div class="mb-3">
+  <label class="form-label" for="field@(Model.Code)">@Model.Name</label>
+  <partial name="@fieldTypeView" model="Model" />
+  @if (Model.Error != null)
+  {
+    <div class="invalid-feedback d-block">@Model.Error</div>
+  }
+</div>

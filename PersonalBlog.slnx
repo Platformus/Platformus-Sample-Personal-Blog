@@ -1,0 +1,4 @@
+﻿<Solution>
+  <Project Path="PersonalBlog/PersonalBlog.csproj" />
+  <Project Path="PersonalBlog.Admin/PersonalBlog.Admin.csproj" />
+</Solution>

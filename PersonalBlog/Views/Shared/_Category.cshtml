@@ -1,0 +1,11 @@
+﻿@* The badge of a category in the subtle shades of its color (e.g. "bg-warning-subtle" for "Warning"), so it doesn't
+   catch the eye too much. *@
+@model CategoryViewModel?
+@{
+  string? color = Model?.Color?.ToLowerInvariant();
+}
+
+@if (Model != null)
+{
+  <span class="badge fw-normal text-@color-emphasis bg-@color-subtle border border-@color-subtle rounded-pill">@Model.Name</span>
+}

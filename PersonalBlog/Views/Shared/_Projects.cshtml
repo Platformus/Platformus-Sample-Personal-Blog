@@ -1,0 +1,19 @@
+﻿@* The cards of the projects: the logo, the name, and the description. *@
+@model List<ProjectViewModel>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  @foreach (ProjectViewModel project in Model)
+  {
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body p-4">
+          <img class="mb-4" image="project.Logo" width="64" height="64" />
+          <h3 class="h5">
+            <a class="stretched-link text-decoration-none text-body" href="@project.Url">@project.Name</a>
+          </h3>
+          <p class="mb-0 text-body-secondary">@project.Description</p>
+        </div>
+      </div>
+    </div>
+  }
+</div>
