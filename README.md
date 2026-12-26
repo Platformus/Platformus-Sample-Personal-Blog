@@ -5,6 +5,9 @@ developers: the home page of the [Personal Website](https://github.com/Platformu
 sample with the latest posts, the blog page with the categories, the tags, and the paging, and the posts with the
 comments, in English and Ukrainian. The posts are placeholders (Lorem ipsum).
 
+**[Live demo](https://personal-blog-demo.platformus.net/)** · [Admin panel](https://personal-blog-demo.platformus.net/admin) (log in as `admin@platformus.net` with the password
+`Platformus123!`). Feel free to change anything there, the content is reset regularly.
+
 ![The blog page of the site](images/blog.png)
 
 ![The page of a post](images/post.png)
